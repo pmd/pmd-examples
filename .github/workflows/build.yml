@@ -99,6 +99,29 @@ jobs:
           cd maven/simple-project
           .ci/build.sh
 
+  maven_modules_project:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/.m2/wrapper/dists
+          key: ${{ runner.os }}-maven-${{ hashFiles('maven/modules-project/**/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-maven-
+
+      - name: Run .ci/build.sh
+        run: |
+          cd maven/modules-project
+          .ci/build.sh
+
   gradle_simple_project:
     runs-on: ubuntu-latest
 
